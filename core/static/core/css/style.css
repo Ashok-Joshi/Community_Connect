@@ -213,3 +213,89 @@ footer p {
     margin: 0;
     opacity: 0.9;
 }
+
+/* Project List Page Styles */
+.project-meta {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.skills-tags {
+    min-height: 40px;
+}
+
+.badge-skill {
+    background-color: var(--secondary-color);
+    color: white;
+    margin: 2px;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+}
+
+/* Project card improvements */
+.project-card .card-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Search section styling */
+.search-section .card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Admin login button styles - homepage only */
+.admin-login-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    border: none;
+    color: white;
+    margin-left: 10px;
+}
+
+.admin-login-btn:hover {
+    background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Project Detail Page Styles */
+.project-detail-image {
+    height: 400px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.project-detail-image-placeholder {
+    height: 400px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.skills-tags .badge {
+    margin: 0.25rem;
+}
+
+/* Sticky sidebar for project detail */
+.sticky-top {
+    position: sticky;
+    z-index: 1020;
+}
+
+/* Required Skills Styling - Simple and clean */
+.required-skills {
+    line-height: 1.6;
+    font-size: 1rem;
+    color: #495057;
+}
+
+.required-skills ul {
+    padding-left: 1.5rem;
+    margin-bottom: 0;
+}
+
+.required-skills li {
+    margin-bottom: 0.5rem;
+}

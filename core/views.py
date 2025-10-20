@@ -21,6 +21,12 @@ def project_list(request):
 
 def project_detail(request, project_id):
     project = Project.objects.get(id=project_id)
+
+    # Debug print to console
+    print(
+        f"PROJECT DETAIL VIEW - Time Commitment: '{project.time_commitment}'")
+    print(f"PROJECT DETAIL VIEW - Type: {type(project.time_commitment)}")
+
     return render(request, 'core/project_detail.html', {'project': project})
 
 

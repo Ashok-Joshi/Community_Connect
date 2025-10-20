@@ -1,0 +1,142 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Find Projects - Community Connect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="fw-bold display-4 mb-3">Find Volunteer Opportunities</h1>
+            <p class="lead text-muted">Discover meaningful projects that match your skills and interests</p>
+        </div>
+    </div>
+
+    <!-- Search and Filters Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Search Projects</label>
+                            <input type="text" class="form-control"
+                                placeholder="Search by project name or description...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Project Type</label>
+                            <select class="form-select">
+                                <option value="">All Types</option>
+                                <option value="education">Education</option>
+                                <option value="environment">Environment</option>
+                                <option value="health">Health</option>
+                                <option value="community">Community Development</option>
+                                <option value="animals">Animal Welfare</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" placeholder="Enter location...">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="row">
+        {% if projects %}
+        {% for project in projects %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card project-card h-100">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="card-img-top project-image" alt="{{ project.title }}">
+                {% else %}
+                <div class="card-img-top project-image-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">{{ project.get_project_type_display }}</span>
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    <p class="card-text text-muted">{{ project.description|truncatewords:25 }}</p>
+
+                    <div class="project-meta">
+                        <div class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ project.location }}
+                            </small>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-clock"></i> {{ project.time_commitment }}
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> {{ project.start_date|date:"M j, Y" }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="skills-tags mb-3">
+                        {% if project.required_skills %}
+                        {% for skill in project.required_skills|slice:":3" %}
+                        <span class="badge badge-skill">{{ skill }}</span>
+                        {% endfor %}
+                        {% if project.required_skills|length > 3 %}
+                        <span class="badge bg-secondary">+{{ project.required_skills|length|add:"-3" }} more</span>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-footer bg-transparent">
+                    <div class="d-grid">
+                        <a href="{% url 'core:project_detail' project.id %}" class="btn btn-outline-primary">
+                            View Details & Apply
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col-12 text-center">
+            <div class="card">
+                <div class="card-body py-5">
+                    <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No Projects Available</h4>
+                    <p class="text-muted">Check back soon for new volunteer opportunities!</p>
+                    {% if user.is_authenticated %}
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle"></i>
+                        You'll be notified when new projects matching your skills are added.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Load More Button (for future pagination) -->
+    {% if projects %}
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <button class="btn btn-outline-primary" disabled>
+                More projects coming soon...
+            </button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
