@@ -1,0 +1,77 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard - Community Connect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="fw-bold mb-4">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </h1>
+        </div>
+    </div>
+
+    {% if volunteer %}
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Welcome, {{ user.get_full_name|default:user.username }}!</h5>
+                    <p class="card-text">Thank you for being part of our community. Here's your volunteer profile:</p>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <p><strong>Phone:</strong> {{ volunteer.phone|default:"Not provided" }}</p>
+                            <p><strong>Location:</strong> {{ volunteer.location|default:"Not provided" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
+                            <p><strong>Member since:</strong> {{ volunteer.created_at|date:"F j, Y" }}</p>
+                        </div>
+                    </div>
+
+                    {% if volunteer.skills %}
+                    <div class="mt-3">
+                        <strong>Skills:</strong>
+                        <p class="text-muted">{{ volunteer.skills }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if volunteer.interests %}
+                    <div class="mt-3">
+                        <strong>Interests:</strong>
+                        <p class="text-muted">{{ volunteer.interests }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        Volunteer profile not found. Please contact support.
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="{% url 'core:project_list' %}" class="btn btn-primary me-2">
+                            <i class="fas fa-search"></i> Find Projects
+                        </a>
+
+                        <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

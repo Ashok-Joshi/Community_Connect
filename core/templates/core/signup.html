@@ -1,0 +1,122 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Sign Up - Community Connect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-plus fa-3x text-success mb-3"></i>
+                        <h2 class="fw-bold">Join Community Connect</h2>
+                        <p class="text-muted">Create your volunteer account</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if user_form.errors or volunteer_form.errors %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Please correct the errors below.
+                        </div>
+                        {% endif %}
+
+                        <!-- User Account Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">Account Information</h5>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_username" class="form-label">Username *</label>
+                                <input type="text" name="username" class="form-control" id="id_username"
+                                    placeholder="Choose a username" required>
+                                {% if user_form.username.errors %}
+                                <div class="text-danger small">{{ user_form.username.errors }}</div>
+                                {% endif %}
+                                <small class="form-text text-muted">Required. 150 characters or fewer. Letters, digits
+                                    and @/./+/-/_ only.</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_password1" class="form-label">Password *</label>
+                                <input type="password" name="password1" class="form-control" id="id_password1"
+                                    placeholder="Create a password" required>
+                                {% if user_form.password1.errors %}
+                                <div class="text-danger small">{{ user_form.password1.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="id_password2" class="form-label">Password Confirmation *</label>
+                                <input type="password" name="password2" class="form-control" id="id_password2"
+                                    placeholder="Confirm your password" required>
+                                {% if user_form.password2.errors %}
+                                <div class="text-danger small">{{ user_form.password2.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Volunteer Profile Information -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">Volunteer Profile</h5>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_phone" class="form-label">Phone</label>
+                                <input type="text" name="phone" class="form-control" id="id_phone"
+                                    placeholder="Your phone number">
+                                {% if volunteer_form.phone.errors %}
+                                <div class="text-danger small">{{ volunteer_form.phone.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_location" class="form-label">Location</label>
+                                <input type="text" name="location" class="form-control" id="id_location"
+                                    placeholder="Your city or area">
+                                {% if volunteer_form.location.errors %}
+                                <div class="text-danger small">{{ volunteer_form.location.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="id_skills" class="form-label">Skills</label>
+                                <textarea name="skills" class="form-control" id="id_skills"
+                                    placeholder="List your skills separated by commas" rows="3"></textarea>
+                                {% if volunteer_form.skills.errors %}
+                                <div class="text-danger small">{{ volunteer_form.skills.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="id_interests" class="form-label">Interests</label>
+                                <textarea name="interests" class="form-control" id="id_interests"
+                                    placeholder="List your interests separated by commas" rows="3"></textarea>
+                                {% if volunteer_form.interests.errors %}
+                                <div class="text-danger small">{{ volunteer_form.interests.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 mb-4">
+                                <label for="id_availability" class="form-label">Availability</label>
+                                <input type="text" name="availability" class="form-control" id="id_availability"
+                                    placeholder="e.g., Weekends, Evenings, etc.">
+                                {% if volunteer_form.availability.errors %}
+                                <div class="text-danger small">{{ volunteer_form.availability.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 mb-3">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+
+                        <div class="text-center">
+                            <p class="mb-0">Already have an account?
+                                <a href="{% url 'core:login' %}" class="text-decoration-none">Sign in here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

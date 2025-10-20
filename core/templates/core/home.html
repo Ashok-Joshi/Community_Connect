@@ -1,0 +1,112 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home - Community Connect{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Make a Difference in Your Community</h1>
+                <p class="lead mb-4">Connect with meaningful volunteer opportunities and create positive change
+                    together.</p>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-hands-helping display-1 opacity-75"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold">Featured Projects</h2>
+                <p class="text-muted">Discover opportunities to make an impact</p>
+            </div>
+        </div>
+
+        <div class="row">
+            {% if projects %}
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card project-card h-100">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top project-image" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="card-img-top project-image bg-light d-flex align-items-center justify-content-center">
+                        <i class="fas fa-image fa-3x text-muted"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ project.get_project_type_display }}</span>
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text text-muted">{{ project.description|truncatewords:20 }}</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ project.location }}
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock"></i> {{ project.time_commitment }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'core:project_detail' project.id %}" class="btn btn-outline-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> No projects available at the moment.
+                    <a href="/admin" class="alert-link">Add some projects in the admin panel</a>.
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if projects %}
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="{% url 'core:project_list' %}" class="btn btn-primary btn-lg">
+                    View All Projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="display-4 fw-bold text-primary">50+</div>
+                <p class="text-muted">Active Volunteers</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="display-4 fw-bold text-primary">25+</div>
+                <p class="text-muted">Community Projects</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="display-4 fw-bold text-primary">15+</div>
+                <p class="text-muted">Partner Organizations</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="display-4 fw-bold text-primary">1000+</div>
+                <p class="text-muted">Hours Contributed</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
