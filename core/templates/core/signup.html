@@ -120,3 +120,25 @@
     </div>
 </div>
 {% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const usernameInput = document.getElementById('id_username');
+
+        if (usernameInput) {
+            usernameInput.addEventListener('blur', function () {
+                // This would normally make an AJAX call to check username availability
+                // For now, we'll just show a message
+                console.log('Username check would happen here');
+            });
+
+            // Show username tips
+            const usernameHelp = document.createElement('small');
+            usernameHelp.className = 'form-text text-muted';
+            usernameHelp.innerHTML = 'If your preferred username is taken, try adding numbers or underscores.';
+            usernameInput.parentNode.appendChild(usernameHelp);
+        }
+    });
+</script>
+{% endblock %}

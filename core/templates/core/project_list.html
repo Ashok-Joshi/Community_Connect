@@ -12,44 +12,6 @@
         </div>
     </div>
 
-    <!-- Search and Filters Section -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label">Search Projects</label>
-                            <input type="text" class="form-control"
-                                placeholder="Search by project name or description...">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Project Type</label>
-                            <select class="form-select">
-                                <option value="">All Types</option>
-                                <option value="education">Education</option>
-                                <option value="environment">Environment</option>
-                                <option value="health">Health</option>
-                                <option value="community">Community Development</option>
-                                <option value="animals">Animal Welfare</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Location</label>
-                            <input type="text" class="form-control" placeholder="Enter location...">
-                        </div>
-                        <div class="col-md-2 d-flex align-items-end">
-                            <button class="btn btn-primary w-100">
-                                <i class="fas fa-search"></i> Search
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Projects Grid -->
     <div class="row">
         {% if projects %}
@@ -128,13 +90,11 @@
         {% endif %}
     </div>
 
-    <!-- Load More Button (for future pagination) -->
+    <!-- Simple encouragement message -->
     {% if projects %}
     <div class="row mt-5">
         <div class="col-12 text-center">
-            <button class="btn btn-outline-primary" disabled>
-                More projects coming soon...
-            </button>
+            <p class="text-muted">Found a project you like? Click "View Details & Apply" to get started!</p>
         </div>
     </div>
     {% endif %}

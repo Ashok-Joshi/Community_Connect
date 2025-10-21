@@ -3,8 +3,9 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.contrib.auth.models import User  # Add this import
-from .models import Project, Volunteer
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from .models import Project, Volunteer, ProjectApplication
 from .forms import VolunteerRegistrationForm
 
 
@@ -22,12 +23,27 @@ def project_list(request):
 def project_detail(request, project_id):
     project = Project.objects.get(id=project_id)
 
-    # Debug print to console
-    print(
-        f"PROJECT DETAIL VIEW - Time Commitment: '{project.time_commitment}'")
-    print(f"PROJECT DETAIL VIEW - Type: {type(project.time_commitment)}")
+    # Check if user has already applied and get status
+    has_applied = False
+    application_status = None
+    if request.user.is_authenticated:
+        try:
+            volunteer = Volunteer.objects.get(user=request.user)
+            application = ProjectApplication.objects.filter(
+                volunteer=volunteer,
+                project=project
+            ).first()
+            if application:
+                has_applied = True
+                application_status = application.status
+        except Volunteer.DoesNotExist:
+            pass
 
-    return render(request, 'core/project_detail.html', {'project': project})
+    return render(request, 'core/project_detail.html', {
+        'project': project,
+        'has_applied': has_applied,
+        'application_status': application_status
+    })
 
 
 def volunteer_signup(request):
@@ -88,7 +104,8 @@ def volunteer_logout(request):
 def dashboard(request):
     try:
         volunteer = Volunteer.objects.get(user=request.user)
-        applications = volunteer.projectapplication_set.all()
+        applications = ProjectApplication.objects.filter(
+            volunteer=volunteer).select_related('project').order_by('-application_date')
     except Volunteer.DoesNotExist:
         volunteer = None
         applications = []
@@ -134,3 +151,44 @@ def reset_password(request):
             messages.error(request, 'User with this username does not exist.')
 
     return render(request, 'core/reset_password.html')
+
+
+@login_required
+def apply_to_project(request, project_id):
+    if request.method == 'POST':
+        try:
+            project = Project.objects.get(id=project_id)
+            volunteer = Volunteer.objects.get(user=request.user)
+
+            # Check if already applied
+            existing_application = ProjectApplication.objects.filter(
+                volunteer=volunteer,
+                project=project
+            ).first()
+
+            if existing_application:
+                return JsonResponse({
+                    'success': False,
+                    'message': 'You have already applied to this project!'
+                })
+
+            # Create new application
+            application = ProjectApplication.objects.create(
+                volunteer=volunteer,
+                project=project,
+                status='pending'
+            )
+
+            return JsonResponse({
+                'success': True,
+                'message': 'Application submitted successfully!',
+                'application_status': 'pending'
+            })
+
+        except (Project.DoesNotExist, Volunteer.DoesNotExist) as e:
+            return JsonResponse({
+                'success': False,
+                'message': 'Project or volunteer profile not found.'
+            })
+
+    return JsonResponse({'success': False, 'message': 'Invalid request method.'})

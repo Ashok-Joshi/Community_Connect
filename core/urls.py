@@ -13,4 +13,6 @@ urlpatterns = [
     path('logout/', views.volunteer_logout, name='logout'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('reset-password/', views.reset_password, name='reset_password'),
+    path('projects/<int:project_id>/apply/',
+         views.apply_to_project, name='apply_to_project'),
 ]

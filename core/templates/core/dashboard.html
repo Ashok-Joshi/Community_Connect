@@ -12,6 +12,22 @@
         </div>
     </div>
 
+    <!-- Display Messages Only Once at the Top -->
+    {% if messages %}
+    <div class="row">
+        <div class="col-12">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <i
+                    class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-triangle{% endif %}"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
     {% if volunteer %}
     <div class="row mb-5">
         <div class="col-md-8">
@@ -48,6 +64,70 @@
             </div>
         </div>
     </div>
+
+    <!-- Applications Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clipboard-list"></i> My Applications
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if applications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Applied Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for application in applications %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ application.project.title }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ application.project.location }}</small>
+                                    </td>
+                                    <td>{{ application.application_date|date:"d M Y, h:i A" }}</td>
+                                    <td>
+                                        {% if application.status == 'pending' %}
+                                        <span class="badge bg-warning">Pending</span>
+                                        {% elif application.status == 'accepted' %}
+                                        <span class="badge bg-success">Accepted</span>
+                                        {% elif application.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'core:project_detail' application.project.id %}"
+                                            class="btn btn-sm btn-outline-primary">
+                                            View Project
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">You haven't applied to any projects yet.</p>
+                        <a href="{% url 'core:project_list' %}" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Find Projects
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
     {% else %}
     <div class="alert alert-warning">
         <i class="fas fa-exclamation-triangle"></i>
@@ -55,7 +135,8 @@
     </div>
     {% endif %}
 
-    <div class="row">
+    <!-- Quick Actions Section -->
+    <div class="row mt-4">
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
@@ -64,7 +145,6 @@
                         <a href="{% url 'core:project_list' %}" class="btn btn-primary me-2">
                             <i class="fas fa-search"></i> Find Projects
                         </a>
-
                         <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">
                             <i class="fas fa-home"></i> Back to Home
                         </a>

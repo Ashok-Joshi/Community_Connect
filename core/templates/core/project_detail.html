@@ -13,6 +13,9 @@
                 </a>
             </div>
 
+            <!-- Single Message Display Area -->
+            <div id="messageContainer"></div>
+
             <!-- Project Header -->
             <div class="card mb-4">
                 {% if project.image %}
@@ -101,12 +104,39 @@
                 </div>
                 <div class="card-body">
                     {% if user.is_authenticated %}
+                    {% if has_applied %}
+                    {% if application_status == 'pending' %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-clock"></i>
+                        <strong>Application Submitted!</strong><br>
+                        Your application is under review. The project organizer will contact you soon.
+                    </div>
+                    {% elif application_status == 'accepted' %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <strong>Application Accepted!</strong><br>
+                        Congratulations! Your application has been accepted.
+                    </div>
+                    {% elif application_status == 'rejected' %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-times-circle"></i>
+                        <strong>Application Not Selected</strong><br>
+                        Thank you for your interest. You can apply to other projects.
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-success btn-lg" id="applyButton">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                    {% endif %}
+                    {% else %}
                     <p>Ready to make a difference? Apply now to volunteer for this project.</p>
                     <div class="d-grid">
                         <button class="btn btn-success btn-lg" id="applyButton">
                             <i class="fas fa-paper-plane"></i> Apply Now
                         </button>
                     </div>
+                    {% endif %}
                     {% else %}
                     <p>Please sign in to apply for this volunteer opportunity.</p>
                     <div class="d-grid gap-2">
@@ -129,15 +159,81 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const applyButton = document.getElementById('applyButton');
+        const messageContainer = document.getElementById('messageContainer');
+
+        function showMessage(message, type = 'success') {
+            messageContainer.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+
         if (applyButton) {
             applyButton.addEventListener('click', function () {
-                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
-                this.disabled = true;
-                setTimeout(() => {
-                    alert('Application feature will be implemented in the next step!');
-                    this.innerHTML = '<i class="fas fa-paper-plane"></i> Apply Now';
-                    this.disabled = false;
-                }, 1500);
+                const button = this;
+                const originalText = button.innerHTML;
+
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
+                button.disabled = true;
+
+                // Get CSRF token from cookies
+                function getCookie(name) {
+                    let cookieValue = null;
+                    if (document.cookie && document.cookie !== '') {
+                        const cookies = document.cookie.split(';');
+                        for (let i = 0; i < cookies.length; i++) {
+                            const cookie = cookies[i].trim();
+                            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                break;
+                            }
+                        }
+                    }
+                    return cookieValue;
+                }
+
+                const csrftoken = getCookie('csrftoken');
+
+                // Make AJAX request to apply
+                fetch("{% url 'core:apply_to_project' project.id %}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/json',
+                    },
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            showMessage(data.message, 'success');
+
+                            if (data.application_status === 'pending') {
+                                // Update UI for pending status
+                                button.innerHTML = '<i class="fas fa-check"></i> Applied!';
+                                button.classList.remove('btn-success');
+                                button.classList.add('btn-secondary');
+                                button.disabled = true;
+
+                                // Reload page after 2 seconds to show updated status
+                                setTimeout(() => {
+                                    window.location.reload();
+                                }, 2000);
+                            }
+                        } else {
+                            showMessage(data.message, 'danger');
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showMessage('An error occurred. Please try again.', 'danger');
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                    });
             });
         }
     });
